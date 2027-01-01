@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tuyên Bố Miễn Trừ & Chính Sách Quyền Riêng Tư — Trợ Lý BĐS Offline</title>
+  <meta name="description" content="Tuyên bố miễn trừ trách nhiệm, nguồn dữ liệu tham khảo và chính sách quyền riêng tư chuẩn Google Play Console cho ứng dụng Trợ Lý BĐS Offline." />
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-soft: #eef5f1;
+      --primary: #0e4f3e;
+      --primary-dark: #083126;
+      --accent: #b88a2e;
+      --warn-bg: #fff8e6;
+      --warn-border: #e5b84b;
+      --warn-text: #6e4e06;
+      --text: #1c2824;
+      --muted: #52635c;
+      --border: #d7e2dc;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      padding: 40px 20px 36px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e8f5ef;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #d1e7dd;
+      font-size: 15px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    .alert-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 5px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      margin-bottom: 22px;
+      font-size: 15px;
+    }
+
+    .alert-box strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+      color: #543a00;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 14px;
+    }
+
+    .toc a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .toc a:hover { text-decoration: underline; }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(14, 79, 62, 0.04);
+    }
+
+    h2 {
+      font-size: 19px;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--surface-soft);
+    }
+
+    h3 {
+      font-size: 15.5px;
+      color: var(--text);
+      margin: 14px 0 6px;
+    }
+
+    p { margin-bottom: 10px; font-size: 15px; }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    li { margin-bottom: 6px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    code {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .meta-card {
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+
+    .meta-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 0 16px 36px;
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 18px 16px; }
+      th, td { padding: 8px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">Google Play Console Compliance • Cập nhật: 01/01/2027</div>
+    <h1>Trợ Lý BĐS Offline</h1>
+    <p>Tuyên Bố Miễn Trừ Trách Nhiệm, Nguồn Dữ Liệu Tham Khảo &amp; Chính Sách Quyền Riêng Tư</p>
+  </header>
+
+  <main class="container">
+    <div class="alert-box">
+      <strong>Tuyên bố quan trọng (Không đại diện cơ quan nhà nước)</strong>
+      Ứng dụng <strong>Trợ Lý BĐS Offline</strong> (mã gói <code>com.atgaistudio.trolybds</code>) do <strong>ATG.Ai Studio</strong> phát triển độc lập, <strong>KHÔNG PHẢI</strong> là ứng dụng của Chính phủ, không trực thuộc, không được tài trợ, ủy quyền hay đại diện cho bất kỳ cơ quan nhà nước, UBND, HĐND, Sở Tài nguyên và Môi trường hay Văn phòng Đăng ký đất đai nào.
+    </div>
+
+    <nav class="toc" aria-label="Mục lục">
+      <a href="#thong-tin">1. Thông tin ứng dụng</a>
+      <a href="#mien-tru">2. Miễn trừ trách nhiệm</a>
+      <a href="#nguon-du-lieu">3. Nguồn dữ liệu</a>
+      <a href="#quyen-rieng-tu">4. Quyền riêng tư &amp; Lưu trữ</a>
+      <a href="#quyen-thiet-bi">5. Quyền thiết bị</a>
+      <a href="#xoa-du-lieu">6. Xóa dữ liệu</a>
+      <a href="#lien-he">7. Liên hệ</a>
+    </nav>
+
+    <section id="thong-tin">
+      <h2>1. Thông tin ứng dụng</h2>
+      <div class="meta-grid">
+        <div class="meta-card">
+          <span>Tên ứng dụng</span>
+          <strong>Trợ Lý BĐS Offline</strong>
+        </div>
+        <div class="meta-card">
+          <span>Mã gói (Application ID)</span>
+          <code>com.atgaistudio.trolybds</code>
+        </div>
+        <div class="meta-card">
+          <span>Đơn vị phát triển</span>
+          <strong>ATG.Ai Studio (Nguyễn Trung Vận)</strong>
+        </div>
+        <div class="meta-card">
+          <span>Ngày có hiệu lực</span>
+          <strong>01/01/2027</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="mien-tru">
+      <h2>2. Tuyên bố miễn trừ trách nhiệm (Disclaimer)</h2>
+      <ul>
+        <li><strong>Mục đích sử dụng:</strong> Ứng dụng cung cấp công cụ ghi chép, quản lý kho hàng bất động sản, chuyển đổi tọa độ VN-2000, ước tính thuế/phí sang tên và tra cứu nhanh bảng giá đất/bản đồ quy hoạch phục vụ mục đích <strong>tham khảo nội bộ</strong> cho người làm môi giới và cá nhân giao dịch.</li>
+        <li><strong>Giá trị pháp lý:</strong> Mọi kết quả ước tính thuế, lệ phí trước bạ, phí công chứng, phí thẩm định, giá đất theo vị trí (VT1–VT5), cũng như lớp bản đồ quy hoạch hiển thị trong ứng dụng <strong>không thay thế</strong> văn bản pháp lý chính thức, thông báo thuế hoặc quyết định hành chính của cơ quan nhà nước có thẩm quyền.</li>
+        <li><strong>Giới hạn sai số &amp; cập nhật:</strong> Dữ liệu bảng giá đất 2026 và bản đồ được số hóa từ tài liệu công bố tại thời điểm biên tập; có thể phát sinh sai lệch kỹ thuật trong quá trình số hóa, sáp nhập địa giới hành chính hoặc chưa kịp phản ánh các văn bản sửa đổi, bổ sung mới nhất.</li>
+        <li><strong>Trách nhiệm kiểm chứng:</strong> Người dùng tự chịu trách nhiệm kiểm tra, đối chiếu với bản gốc Nghị quyết HĐND tỉnh/thành phố, Quyết định UBND và cơ quan chức năng địa phương trước khi ký kết hợp đồng, đặt cọc hoặc nộp nghĩa vụ tài chính.</li>
+        <li><strong>Miễn trừ thiệt hại:</strong> Nhà phát triển không chịu trách nhiệm đối với bất kỳ tổn thất tài chính, tranh chấp giao dịch hay thiệt hại trực tiếp/gián tiếp nào phát sinh từ việc sử dụng hoặc tin tưởng tuyệt đối vào dữ liệu tham khảo trong ứng dụng.</li>
+      </ul>
+    </section>
+
+    <section id="nguon-du-lieu">
+      <h2>3. Nguồn dữ liệu tham khảo công khai</h2>
+      <ul>
+        <li><strong>Bảng giá đất 2026 (34 tỉnh/thành phố sau sáp nhập):</strong> Tổng hợp và số hóa tham khảo từ các Nghị quyết của Hội đồng nhân dân (HĐND) và Quyết định của Ủy ban nhân dân (UBND) các tỉnh/thành phố được công bố công khai trên cổng thông tin điện tử chính thức của từng địa phương (tên văn bản căn cứ cụ thể được ghi rõ ngay bên trong từng tỉnh trên ứng dụng).</li>
+        <li><strong>Bản đồ quy hoạch tham khảo:</strong> Các lớp bản đồ quy hoạch hiển thị trong ứng dụng chỉ mang tính minh họa trực quan. Một số lớp bản đồ sử dụng nguồn tài liệu chia sẻ công khai từ cộng đồng (bao gồm nguồn tham khảo từ <em>Đất Sạch TV — datsach.net</em> khi được tích hợp).</li>
+        <li><strong>Tra cứu &amp; định vị địa chỉ:</strong> Chức năng tìm kiếm tên đường/địa chỉ và chuyển đổi tọa độ ngược trên bản đồ sử dụng dịch vụ công cộng <strong>OpenStreetMap (Nominatim)</strong>.</li>
+        <li><strong>Tài liệu tra cứu chính thức:</strong> Người dùng có thể kiểm chứng văn bản pháp luật gốc tại Cổng thông tin điện tử Chính phủ (<code>chinhphu.vn</code>), Công báo Quốc gia (<code>congbao.chinhphu.vn</code>) hoặc Cổng thông tin điện tử của HĐND/UBND từng tỉnh, thành phố.</li>
+      </ul>
+    </section>
+
+    <section id="quyen-rieng-tu">
+      <h2>4. Chính sách quyền riêng tư &amp; Lưu trữ dữ liệu</h2>
+      <p><strong>Trợ Lý BĐS Offline</strong> được thiết kế theo mô hình <strong>lưu trữ cục bộ trên thiết bị (offline-first)</strong> nhằm bảo vệ tối đa quyền riêng tư của người dùng và phù hợp với tinh thần bảo vệ dữ liệu cá nhân theo quy định pháp luật Việt Nam (bao gồm Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15):</p>
+      <ul>
+        <li><strong>Dữ liệu lưu cục bộ:</strong> Toàn bộ kho hàng BĐS, thông tin chủ đất (tên, SĐT, CCCD), hồ sơ một cửa, hình ảnh/video thực địa, ghi chú và mã PIN bảo mật <strong>chỉ lưu trong bộ nhớ thiết bị của bạn</strong>. Nhà phát triển không có máy chủ tài khoản và không thu thập, mua bán hay lưu giữ các dữ liệu này.</li>
+        <li><strong>Truyền dữ liệu qua mạng (HTTPS):</strong> Ứng dụng chỉ kết nối Internet khi bạn chủ động:
+          <ul>
+            <li>Tải hoặc kiểm tra cập nhật dữ liệu bảng giá đất / bản đồ quy hoạch qua kết nối mã hóa <strong>HTTPS</strong> từ kho lưu trữ Cloudflare R2.</li>
+            <li>Tìm kiếm địa chỉ, tên đường hoặc lấy tên đường gần ghim bản đồ thông qua <strong>OpenStreetMap Nominatim</strong> (tọa độ hoặc từ khóa tìm kiếm được gửi tạm thời qua HTTPS để trả về kết quả địa chỉ).</li>
+          </ul>
+        </li>
+        <li><strong>Không quảng cáo &amp; Không theo dõi:</strong> Ứng dụng không chứa quảng cáo của bên thứ ba và không sử dụng công cụ theo dõi hành vi người dùng.</li>
+      </ul>
+    </section>
+
+    <section id="quyen-thiet-bi">
+      <h2>5. Quyền truy cập trên thiết bị Android</h2>
+      <p>Ứng dụng chỉ yêu cầu quyền khi bạn sử dụng đúng tính năng tương ứng (luôn có hộp thoại giải thích trước khi xin quyền):</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Quyền</th>
+            <th>Mục đích sử dụng</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>INTERNET</code></td>
+            <td>Tải bảng giá đất, bản đồ quy hoạch qua HTTPS và tìm kiếm địa chỉ bản đồ.</td>
+          </tr>
+          <tr>
+            <td><code>ACCESS_FINE_LOCATION</code><br /><code>ACCESS_COARSE_LOCATION</code></td>
+            <td>Hiển thị vị trí GPS hiện tại và ghim tọa độ lô đất trên bản đồ VN-2000.</td>
+          </tr>
+          <tr>
+            <td><code>CAMERA</code></td>
+            <td>Chụp ảnh thực địa bất động sản và quét thông tin sổ đỏ (xử lý trực tiếp trên thiết bị).</td>
+          </tr>
+          <tr>
+            <td><code>READ_CONTACTS</code></td>
+            <td>Cho phép chọn nhanh số điện thoại chủ đất/khách hàng từ danh bạ khi nhập liệu.</td>
+          </tr>
+          <tr>
+            <td><code>POST_NOTIFICATIONS</code><br /><code>RECEIVE_BOOT_COMPLETED</code></td>
+            <td>Gửi thông báo nhắc lịch hồ sơ một cửa, nhắc việc BĐS và báo cập nhật bảng giá đất mới.</td>
+          </tr>
+          <tr>
+            <td><code>USE_BIOMETRIC</code></td>
+            <td>Mở khóa/khôi phục tùy chọn cho phần thông tin chủ đất nhạy cảm bằng vân tay hoặc khuôn mặt.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="xoa-du-lieu">
+      <h2>6. Quyền kiểm soát &amp; Xóa dữ liệu</h2>
+      <p>Vì dữ liệu được lưu hoàn toàn cục bộ trên thiết bị của bạn, bạn toàn quyền sao lưu, chỉnh sửa hoặc xóa vĩnh viễn bất kỳ lúc nào bằng cách:</p>
+      <ul>
+        <li>Xóa từng lô đất, hồ sơ hoặc dọn thùng rác trực tiếp bên trong ứng dụng.</li>
+        <li>Vào <strong>Cài đặt Android → Ứng dụng → Trợ Lý BĐS → Bộ nhớ → Xóa dữ liệu</strong> hoặc gỡ cài đặt ứng dụng để xóa toàn bộ dữ liệu cục bộ.</li>
+      </ul>
+    </section>
+
+    <section id="lien-he">
+      <h2>7. Liên hệ &amp; Thay đổi chính sách</h2>
+      <p>Nếu có câu hỏi về tuyên bố miễn trừ, yêu cầu đính chính nguồn dữ liệu hoặc phản hồi về quyền riêng tư, vui lòng liên hệ:</p>
+      <ul>
+        <li><strong>Nhà phát triển:</strong> ATG.Ai Studio — Nguyễn Trung Vận</li>
+        <li><strong>Email hỗ trợ:</strong> <code>[atg.aitech@gmail.com]</code></li>
+      </ul>
+      <p>Chính sách này có thể được cập nhật để phản ánh thay đổi về tính năng ứng dụng hoặc quy định của Google Play. Phiên bản mới nhất sẽ luôn được đăng tại trang này.</p>
+    </section>
+
+    <section id="english-summary">
+      <h2>8. English Summary (For Google Play Reviewers)</h2>
+      <p><strong>Trợ Lý BĐS Offline</strong> (<code>com.atgaistudio.trolybds</code>) is an independent productivity tool developed by <strong>ATG.Ai Studio</strong>. It is <strong>NOT affiliated with, endorsed by, or representing any government agency</strong>. All reference land-price tables are compiled from publicly published provincial People's Council (HĐND) resolutions in Vietnam for estimation and reference purposes only and do not replace official legal documents.</p>
+      <p>User data (property inventory, owner contact details, scanned documents, photos) is stored <strong>locally on-device</strong>. Network requests are strictly HTTPS connections to download encrypted reference datasets from Cloudflare R2 and to perform optional map address lookups via OpenStreetMap Nominatim. The app contains no ads and does not sell personal data.</p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2027 ATG.Ai Studio • Trợ Lý BĐS Offline
+  </footer>
+</body>
+</html>
